@@ -87,6 +87,7 @@ describe("canCache — ficheiros públicos", () => {
     expect(canCache(candidate(`${SUPABASE}/storage/v1/object/public/product-images/p/1/a-400.webp`))).toBe(true);
     expect(canCache(candidate(`${ORIGIN}/categorias/legumes.jpg`))).toBe(true);
     expect(canCache(candidate(`${ORIGIN}/campo-hero.jpg`))).toBe(true);
+    expect(canCache(candidate(`${ORIGIN}/fotos/hero-1280.webp`))).toBe(true);
   });
 
   it("JS, CSS e fontes do Next, mesmo com sessão", () => {

@@ -10,7 +10,7 @@ import { WebHeader } from "./WebHeader";
  */
 export function BuyerShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-bg">
+    <div className="flex min-h-dvh flex-col overflow-x-clip bg-bg">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-2xl focus:bg-surface focus:px-4 focus:py-2">
         Saltar para o conteúdo
       </a>
@@ -18,7 +18,7 @@ export function BuyerShell({ children }: { children: ReactNode }) {
       <main id="conteudo" className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col lg:px-6 lg:pt-6 lg:pb-12">
         {children}
       </main>
-      <Footer />
+      <Footer photo />
       <BottomNav mode="buyer" />
       <PwaPrompts />
     </div>

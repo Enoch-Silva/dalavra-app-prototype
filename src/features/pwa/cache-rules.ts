@@ -80,9 +80,9 @@ export function isProductPhoto(url: URL): boolean {
   return url.pathname.startsWith("/storage/v1/object/public/product-images/") && !url.searchParams.has("token");
 }
 
-/** Fotos da própria app: categorias e o campo do início. */
+/** Fotos da própria app: categorias, hero e rodapé do web, e o campo da entrada. */
 export function isAppPhoto(url: URL, origin: string): boolean {
-  return url.origin === origin && (url.pathname.startsWith("/categorias/") || url.pathname === "/campo-hero.jpg");
+  return url.origin === origin && (url.pathname.startsWith("/categorias/") || url.pathname.startsWith("/fotos/") || url.pathname === "/campo-hero.jpg");
 }
 
 export function isNextStatic(url: URL, origin: string): boolean {

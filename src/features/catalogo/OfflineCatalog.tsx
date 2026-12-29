@@ -23,7 +23,7 @@ export function OfflineCatalog({ children }: { children: ReactNode }) {
   return (
     <>
       {!online && (
-        <OfflineBanner className="mt-3.5 lg:mt-0 lg:mb-4">
+        <OfflineBanner className="mt-3.5 lg:mt-0 lg:mb-10">
           {savedAt ? `A mostrar os produtos guardados às ${formatTime(savedAt)}.` : "A mostrar os produtos guardados."} Os preços podem ter mudado.
         </OfflineBanner>
       )}

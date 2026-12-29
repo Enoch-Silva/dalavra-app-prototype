@@ -48,10 +48,29 @@ const FACTS = [
   { icon: <Banknote size={20} aria-hidden />, title: "Pagamento ao produtor", text: "Multicaixa Express ou dinheiro" },
 ];
 
-/** Rodapé web (≥ 1024 px): como funciona, ligações e direitos, no verde-escuro do talão. */
-export function Footer() {
+/** Rodapé web (≥ 1024 px): como funciona, ligações e direitos, no verde-escuro do talão. `photo` junta por cima a faixa com o campo. */
+export function Footer({ photo = false }: { photo?: boolean }) {
   return (
     <footer className="on-dark mt-auto hidden bg-ticket text-ticket-ink lg:block">
+      {photo && (
+        <div className="relative h-[clamp(220px,24vw,420px)] overflow-hidden">
+          {/* Decorativa. Com lazy e o rodapé escondido, o telemóvel não a descarrega. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/fotos/campo-1280.webp"
+            srcSet="/fotos/campo-1280.webp 1280w, /fotos/campo-1920.webp 1920w"
+            sizes="100vw"
+            alt=""
+            width={1920}
+            height={494}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover object-bottom"
+          />
+          <div aria-hidden className="absolute inset-x-0 top-0 h-1/3 bg-linear-to-b from-bg to-transparent" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-ticket to-transparent" />
+        </div>
+      )}
       <div className="mx-auto max-w-[1200px] px-6">
         <ul className="m-0 grid list-none grid-cols-3 gap-6 border-b border-ticket-line/50 p-0 py-7">
           {FACTS.map((f) => (
