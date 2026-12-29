@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Valores de exemplo: a build só precisa que existam e tenham o formato certo.
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
+      NEXT_PUBLIC_VAPID_PUBLIC_KEY: BCiPlaceholderVapidPublicKeyForCiBuildOnly0000000000000000000000000000000000000000000
+      SUPABASE_SECRET_KEY: sb_secret_ci_placeholder
+      VAPID_PRIVATE_KEY: ci_placeholder
+      VAPID_SUBJECT: mailto:ci@example.com
+      CRON_SECRET: ci_placeholder_secret_0000000000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:db
+      - run: npm run build

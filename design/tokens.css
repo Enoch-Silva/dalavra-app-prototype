@@ -1,0 +1,165 @@
+/* daLavra: tokens dos dois temas. O tema vem de <html data-tema="claro|escuro|auto">. */
+:root {
+  color-scheme: light;
+  --bg: #F5F8F3;
+  --surface: #FFFFFF;
+  --fill: #E8EFE3;
+  --seg: #FFFFFF;
+  --ink: #141E11;
+  --ink2: #3C4B36;
+  --ink3: #55654E;
+  --line: #DCE5D6;
+  --primary: #006E01;
+  --on-primary: #FFFFFF;
+  --link: #005F00;
+  --sprout: #13EC13;
+  --on-sprout: #0A2B0A;
+  --bar: #141E11;
+  --bar-ink: #C6D2C0;
+  --bar-fill: #2A3725;
+  --bar-text: #FFFFFF;
+  --tag: #FFFFFF;
+  --tag-ink: #141E11;
+  --tag-hole: #A9BBA1;
+  --ticket: #0E4A12;
+  --ticket-ink: #FFFFFF;
+  --ticket-ink2: #C4E5BD;
+  --ticket-fill: #1C5B1F;
+  --ticket-line: #4C8A4C;
+  --warn-bg: #FFEDB8;
+  --warn-ink: #5C4200;
+  --ok-bg: #D5F4CB;
+  --ok-ink: #004D00;
+  --info-bg: #DFE8FF;
+  --info-ink: #1B357E;
+  --bad-bg: #FFDAD6;
+  --bad-ink: #8C0009;
+  --done-bg: #006E01;
+  --done-ink: #FFFFFF;
+  --ring: var(--primary);
+}
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --bg: #0F160C;
+  --surface: #182214;
+  --fill: #232F1E;
+  --seg: #3A4B31;
+  --ink: #EEF4EB;
+  --ink2: #C6D2C0;
+  --ink3: #9CAB94;
+  --line: #2D3B27;
+  --primary: #1C821F;
+  --on-primary: #FFFFFF;
+  --link: #7FE27F;
+  --sprout: #13EC13;
+  --on-sprout: #0A2B0A;
+  --bar: #24311F;
+  --bar-ink: #BFCCB8;
+  --bar-fill: #354530;
+  --bar-text: #FFFFFF;
+  --tag: #F1F6EE;
+  --tag-ink: #141E11;
+  --tag-hole: #8FA386;
+  --ticket: #12390F;
+  --ticket-ink: #FFFFFF;
+  --ticket-ink2: #BADDB3;
+  --ticket-fill: #1D4A19;
+  --ticket-line: #43783E;
+  --warn-bg: #3D3108;
+  --warn-ink: #FFD96B;
+  --ok-bg: #17391A;
+  --ok-ink: #9EE89E;
+  --info-bg: #1B294C;
+  --info-ink: #BCCEFF;
+  --bad-bg: #491B17;
+  --bad-ink: #FFB4AB;
+  --done-bg: #13EC13;
+  --done-ink: #0A2B0A;
+  --ring: var(--sprout);
+}
+
+/* Mesmos valores do bloco anterior: alterar os dois juntos. */
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] {
+    color-scheme: dark;
+    --bg: #0F160C;
+    --surface: #182214;
+    --fill: #232F1E;
+    --seg: #3A4B31;
+    --ink: #EEF4EB;
+    --ink2: #C6D2C0;
+    --ink3: #9CAB94;
+    --line: #2D3B27;
+    --primary: #1C821F;
+    --on-primary: #FFFFFF;
+    --link: #7FE27F;
+    --sprout: #13EC13;
+    --on-sprout: #0A2B0A;
+    --bar: #24311F;
+    --bar-ink: #BFCCB8;
+    --bar-fill: #354530;
+    --bar-text: #FFFFFF;
+    --tag: #F1F6EE;
+    --tag-ink: #141E11;
+    --tag-hole: #8FA386;
+    --ticket: #12390F;
+    --ticket-ink: #FFFFFF;
+    --ticket-ink2: #BADDB3;
+    --ticket-fill: #1D4A19;
+    --ticket-line: #43783E;
+    --warn-bg: #3D3108;
+    --warn-ink: #FFD96B;
+    --ok-bg: #17391A;
+    --ok-ink: #9EE89E;
+    --info-bg: #1B294C;
+    --info-ink: #BCCEFF;
+    --bad-bg: #491B17;
+    --bad-ink: #FFB4AB;
+    --done-bg: #13EC13;
+    --done-ink: #0A2B0A;
+    --ring: var(--sprout);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fill: var(--fill);
+  --color-seg: var(--seg);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ink3: var(--ink3);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-sprout: var(--sprout);
+  --color-on-sprout: var(--on-sprout);
+  --color-bar: var(--bar);
+  --color-bar-ink: var(--bar-ink);
+  --color-bar-fill: var(--bar-fill);
+  --color-bar-text: var(--bar-text);
+  --color-tag: var(--tag);
+  --color-tag-ink: var(--tag-ink);
+  --color-tag-hole: var(--tag-hole);
+  --color-ticket: var(--ticket);
+  --color-ticket-ink: var(--ticket-ink);
+  --color-ticket-ink2: var(--ticket-ink2);
+  --color-ticket-fill: var(--ticket-fill);
+  --color-ticket-line: var(--ticket-line);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-ink: var(--ok-ink);
+  --color-info-bg: var(--info-bg);
+  --color-info-ink: var(--info-ink);
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-ink: var(--bad-ink);
+  --color-done-bg: var(--done-bg);
+  --color-done-ink: var(--done-ink);
+}
+
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.on-dark { --ring: var(--sprout); } /* talão e barras escuras */

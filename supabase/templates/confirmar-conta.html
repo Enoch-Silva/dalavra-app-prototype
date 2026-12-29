@@ -1,0 +1,47 @@
+<!--
+  Supabase → Authentication → Emails → Templates → «Confirm signup»
+  Assunto: Confirme a sua conta no daLavra
+  O {{ .RedirectTo }} é o emailRedirectTo da app (…/auth/confirm?next=/cesta): a rota
+  /auth/confirm usa-o para voltar à página onde a pessoa estava.
+-->
+<!DOCTYPE html>
+<html lang="pt">
+  <body style="margin:0;padding:0;background:#F5F8F3;font-family:Poppins,Arial,Helvetica,sans-serif;color:#141E11">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F8F3;padding:24px 12px">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#FFFFFF;border:1px solid #E1E9DC;border-radius:20px;padding:28px 24px">
+            <tr>
+              <td style="font-size:20px;font-weight:700;letter-spacing:-0.02em;padding-bottom:20px">
+                <span style="color:#141E11">da</span><span style="color:#006E01">Lavra</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size:20px;font-weight:600;line-height:28px;padding-bottom:8px">Confirme a sua conta</td>
+            </tr>
+            <tr>
+              <td style="font-size:14px;line-height:21px;color:#3C4B36;padding-bottom:24px">
+                Olá{{ if .Data.full_name }}, {{ .Data.full_name }}{{ end }}. Toque no botão para confirmar o e-mail
+                {{ .Email }} e começar a usar o daLavra.
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding-bottom:24px">
+                <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next={{ .RedirectTo }}"
+                   style="display:inline-block;background:#006E01;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:600;line-height:54px;height:54px;padding:0 32px;border-radius:999px">
+                  Confirmar conta
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-size:12px;line-height:18px;color:#4A5A44">
+                O link só funciona uma vez. Se não foi você que criou a conta, ignore este e-mail.
+              </td>
+            </tr>
+          </table>
+          <p style="font-size:12px;line-height:18px;color:#4A5A44;margin:16px 0 0">daLavra · Produtos frescos direto do produtor</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@import "./tokens.css";
+
+@theme inline {
+  --color-ring: var(--ring);
+}
+
+@theme {
+  --shadow-sheet: 0 8px 32px rgba(6, 12, 4, 0.28);
+  --breakpoint-lg: 64rem; /* 1024 px: daqui para cima usam-se os ecrãs web */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* O cabeçalho web fica fixo no topo: as âncoras e o foco param por baixo dele. */
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 92px;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  a {
+    color: var(--link);
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink3);
+    opacity: 1;
+  }
+  /* Foco visível em tudo o que se usa por teclado. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Abaixo de 16 px o Safari do iPhone faz zoom ao tocar no campo. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  @media (min-width: 64rem) {
+    input,
+    select,
+    textarea {
+      font-size: 14px;
+    }
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Talão e barras escuras: o foco usa sprout nos dois temas. */
+.on-dark {
+  --ring: var(--sprout);
+}
+
+@utility tag-shape {
+  clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 50%);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
