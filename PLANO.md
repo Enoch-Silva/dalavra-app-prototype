@@ -394,7 +394,7 @@ O plano já segue a coluna «Assumido». Se mudares alguma, altera-a aqui antes 
 - Categorias: o catálogo tem «Frutos vermelhos» e o formulário tem «Grãos». O seed junta as duas listas.
 - Os dados de exemplo do catálogo mostram produtores de Catete e de Icolo e Bengo numa lista de Luanda. Na app o filtro aplica-se a sério.
 - `w07`: assumir que o selo «2» no menu conta os pedidos em curso; a frase do topo conta só os `to_confirm`.
-- Início web: a pedido, o hero passou a ter a fotografia a encher o ecrã, com os mesmos textos por cima, à esquerda. Por cima do rodapé (páginas do comprador) há uma faixa com outra fotografia. Fotos e licenças em `docs/fotos.md`. Difere de propósito de `w01`.
+- Início web: a pedido, o hero passou a ter a fotografia a encher o ecrã, com os textos por cima, à esquerda. Passa por cinco fotografias, uma a cada 7 segundos, cada uma com o seu título, parágrafo e a sua animação de entrada (`WebHero`); os cinco textos são novos, a pedido, com palavras de Angola (lavra, praça, funge de sábado) em vez de «hortas e quintas». Fica parado na primeira com «reduzir movimento» ou poupança de dados. Por cima do rodapé (páginas do comprador) há uma faixa com outra fotografia. Fotos e licenças em `docs/fotos.md`. Difere de propósito de `w01`.
 - Cabeçalho web: a pedido, passou a uma barra clara a toda a largura, fixa no topo (`WebBar`), igual para comprador e produtor. A pesquisa saiu do cabeçalho e fica por cima dos produtos (`CatalogSearch`). O avatar da própria conta é redondo. O rodapé web tem fundo `ticket`, três notas de como funciona e quatro colunas de ligações. Difere de propósito do topo dos PNG `web/` e `web-escuro/`.
 - O seletor de aparência mostra «Claro» ou «Escuro» conforme a vista. Na app o valor inicial é «Auto».
 

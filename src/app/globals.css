@@ -9,6 +9,39 @@
 @theme {
   --shadow-sheet: 0 8px 32px rgba(6, 12, 4, 0.28);
   --breakpoint-lg: 64rem; /* 1024 px: daqui para cima usam-se os ecrãs web */
+
+  /* Entrada dos textos do hero do web (WebHero). Só o ponto de partida: o fim é o texto normal. */
+  --animate-hero-side: hero-side 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-hero-focus: hero-focus 900ms ease-out backwards;
+  --animate-hero-grow: hero-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-hero-open: hero-open 1000ms cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  @keyframes hero-side {
+    from {
+      opacity: 0;
+      translate: -48px 0;
+    }
+  }
+  @keyframes hero-focus {
+    from {
+      opacity: 0;
+      filter: blur(14px);
+    }
+  }
+  @keyframes hero-grow {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+  /* Margens negativas para não cortar cedilhas e hastes das letras. */
+  @keyframes hero-open {
+    from {
+      clip-path: inset(-10% 100% -10% -2%);
+    }
+    to {
+      clip-path: inset(-10% -2% -10% -2%);
+    }
+  }
 }
 
 @layer base {
