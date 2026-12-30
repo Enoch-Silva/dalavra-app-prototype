@@ -79,7 +79,8 @@ describe("PwaPrompts", () => {
     setup();
     await sendOrder();
     const title = await screen.findByText("Quer ser avisado?", undefined, { timeout: 3000 });
-    expect(title.closest("dialog")?.hasAttribute("open")).toBe(true);
+    // O título entra na página um instante antes de o efeito abrir a folha: numa máquina lenta dá para ver a diferença.
+    await waitFor(() => expect(title.closest("dialog")?.hasAttribute("open")).toBe(true));
     expect(mocks.enablePush).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Ativar avisos", hidden: true }));
     expect(mocks.enablePush).toHaveBeenCalledTimes(1);
