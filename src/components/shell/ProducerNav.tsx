@@ -13,7 +13,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { BasketIcon, BoxIcon, GridIcon, ReceiptIcon, UserIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeSwitcher";
-import { WebBar, barAction, barButton } from "./WebBar";
+import { BarDivider, WebBar, barAction, barButton } from "./WebBar";
 
 export const dashboardKey = ["producer-dashboard"] as const;
 
@@ -64,9 +64,10 @@ export function ProducerHeader() {
       <div className="flex-1" />
       <ThemeToggle className={barButton} />
       <Link href="/" className={barAction}>
-        <BasketIcon size={20} className="text-link" />
+        <BasketIcon size={21} />
         Modo comprador
       </Link>
+      <BarDivider />
       <Link href="/vender" aria-label={`Perfil de ${name || "produtor"}`} className="shrink-0 rounded-full no-underline">
         <Avatar name={name} tone="own" size={44} />
       </Link>

@@ -33,12 +33,12 @@ export function CartButton({ className }: { className?: string }) {
   );
 }
 
-/** A mesma cesta como ação principal do cabeçalho web. */
+/** A mesma cesta no cabeçalho web: ícone, texto e, com produtos, o número. */
 export function CartAction() {
   const count = useCartCount();
   return (
     <Link href="/cesta" aria-label={cartLabel(count)} className={barAction}>
-      <BasketIcon size={20} className="text-link" />
+      <BasketIcon size={21} />
       Cesta
       {count > 0 && (
         <span

@@ -8,8 +8,9 @@ import { useSession } from "@/features/conta/use-session";
 import { Logo } from "@/components/ui/Logo";
 import { Avatar } from "@/components/ui/Avatar";
 import { ThemeToggle } from "@/components/ui/ThemeSwitcher";
+import { UserIcon } from "@/components/ui/icons";
 import { CartAction } from "./CartButton";
-import { WebBar, barButton } from "./WebBar";
+import { BarDivider, WebBar, barButton } from "./WebBar";
 
 const NAV = [
   { href: "/", label: "Produtos", match: (p: string) => p === "/" || p.startsWith("/produto") },
@@ -29,6 +30,7 @@ export function WebHeader() {
       <div className="flex-1" />
       <ThemeToggle className={barButton} />
       <CartAction />
+      <BarDivider />
       <Suspense fallback={<HeaderAccount pathname={null} />}>
         <HeaderAccountWithPath />
       </Suspense>
@@ -84,8 +86,9 @@ function HeaderAccount({ pathname }: { pathname: string | null }) {
   return (
     <Link
       href={pathname ? `/entrar?next=${encodeURIComponent(pathname)}` : "/entrar"}
-      className="inline-flex h-11 shrink-0 items-center rounded-[15px] bg-primary px-5 text-[14px] font-semibold text-on-primary no-underline transition-opacity hover:opacity-90"
+      className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-primary pr-5 pl-4 text-[14px] font-semibold text-on-primary no-underline transition hover:brightness-110"
     >
+      <UserIcon size={18} strokeWidth={2.2} />
       Entrar
     </Link>
   );
